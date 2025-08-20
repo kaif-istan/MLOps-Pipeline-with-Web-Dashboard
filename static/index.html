@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ML Pipeline Dashboard</title>
+    <link rel="stylesheet" href="/static/css/shared.css">
+    <link rel="stylesheet" href="/static/css/dashboard.css">
+</head>
+<body>
+    <!-- Navigation will be rendered by JavaScript component -->
+    <nav class="main-nav" id="main-nav"></nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <div style="display: flex; align-items: center; justify-content: center; gap: 1rem; margin-bottom: var(--spacing-sm);">
+                <h1 class="page-title" style="margin: 0;">Machine Learning Pipeline</h1>
+                <div id="connectionStatus" class="connection-status disconnected" title="WebSocket connection status">
+                    Connecting...
+                </div>
+            </div>
+            <p class="page-subtitle">Train and deploy models with simple 4-step process</p>
+        </div>
+
+        <!-- Real-Time System Status -->
+        <div class="card">
+            <h3 style="margin-bottom: var(--spacing-lg);">🔧 Live System Status</h3>
+            
+            <!-- Current Model Status -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg);">
+                <div>
+                    <strong>Customer Prediction Model v2.1</strong>
+                    <p style="color: var(--text-secondary); margin-top: var(--spacing-sm);">Last trained 2 hours ago • 1,247 predictions made</p>
+                </div>
+                <div class="status-indicator status-good">
+                    <div class="status-dot"></div>
+                    Live & Healthy
+                </div>
+            </div>
+            
+            <!-- Live Training Progress -->
+            <div class="progress-container">
+                <div class="progress-label">
+                    <span id="trainingStage">🚀 Ready for New Training</span>
+                    <span id="trainingPercent">100%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="mainProgressBar" style="width: 100%"></div>
+                </div>
+                <div style="margin-top: var(--spacing-sm); font-size: 0.9rem; color: var(--text-secondary);" id="trainingDetails">
+                    System ready • Last training: 94.2% accuracy in 3m 45s
+                </div>
+            </div>
+
+            <!-- Real-Time Metrics Grid -->
+            <div class="grid grid-3" style="margin-top: var(--spacing-lg);">
+                <div class="metric">
+                    <div class="metric-value" id="liveAccuracy">94.2%</div>
+                    <div class="metric-label">Current Accuracy</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="livePredictions">23/min</div>
+                    <div class="metric-label">Predictions/Min</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="systemHealth">✅</div>
+                    <div class="metric-label">System Health</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 3: Detailed Training Progress Monitor -->
+        <div class="card" id="detailedTrainingCard" style="display: none;">
+            <h3 style="margin-bottom: var(--spacing-lg);">🧠 Training Progress Monitor</h3>
+            
+            <!-- Training Stages Timeline -->
+            <div style="margin-bottom: var(--spacing-lg);">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-md);">
+                    <h4 style="margin: 0;">Training Stages</h4>
+                    <div style="text-align: right;">
+                        <div style="font-size: 1.2rem; font-weight: 600;" id="currentTrainingStage">Preparing data</div>
+                        <div style="font-size: 0.9rem; color: var(--text-secondary);" id="trainingTimeRemaining">Estimated: 12m 30s remaining</div>
+                    </div>
+                </div>
+                
+                <!-- Stages Progress Bar -->
+                <div class="progress-container" style="margin-bottom: var(--spacing-md);">
+                    <div class="progress-bar" style="height: 12px;">
+                        <div class="progress-fill active" id="stagesProgressBar" style="width: 35%; background: linear-gradient(90deg, var(--success-color), var(--primary-color));"></div>
+                    </div>
+                    <div style="margin-top: var(--spacing-sm); display: flex; justify-content: space-between; font-size: 0.8rem; color: var(--text-secondary);">
+                        <span>Start</span>
+                        <span id="stageProgressText">Stage 3/8</span>
+                        <span>Complete</span>
+                    </div>
+                </div>
+                
+                <!-- Training Stages List -->
+                <div id="trainingStagesList" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: var(--spacing-sm);">
+                    <div class="stage-item completed">
+                        <span class="stage-icon">✅</span>
+                        <span class="stage-name">Preparing data</span>
+                        <span class="stage-time">1m 15s</span>
+                    </div>
+                    <div class="stage-item completed">
+                        <span class="stage-icon">✅</span>
+                        <span class="stage-name">Data validation</span>
+                        <span class="stage-time">1m 45s</span>
+                    </div>
+                    <div class="stage-item active">
+                        <span class="stage-icon">🔄</span>
+                        <span class="stage-name">Feature engineering</span>
+                        <span class="stage-time">2m 30s</span>
+                    </div>
+                    <div class="stage-item pending">
+                        <span class="stage-icon">⏳</span>
+                        <span class="stage-name">Model selection</span>
+                        <span class="stage-time">2m 00s</span>
+                    </div>
+                    <div class="stage-item pending">
+                        <span class="stage-icon">⏳</span>
+                        <span class="stage-name">Training model</span>
+                        <span class="stage-time">3m 00s</span>
+                    </div>
+                    <div class="stage-item pending">
+                        <span class="stage-icon">⏳</span>
+                        <span class="stage-name">Model validation</span>
+                        <span class="stage-time">2m 00s</span>
+                    </div>
+                    <div class="stage-item pending">
+                        <span class="stage-icon">⏳</span>
+                        <span class="stage-name">Performance evaluation</span>
+                        <span class="stage-time">1m 30s</span>
+                    </div>
+                    <div class="stage-item pending">
+                        <span class="stage-icon">⏳</span>
+                        <span class="stage-name">Finalizing model</span>
+                        <span class="stage-time">1m 00s</span>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Live Training Metrics -->
+            <div class="grid grid-3" style="margin-bottom: var(--spacing-lg);">
+                <div class="metric">
+                    <div class="metric-value" id="liveTrainingAccuracy" style="color: var(--primary-color);">83.4%</div>
+                    <div class="metric-label">Live Accuracy</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="trainingElapsedTime" style="color: var(--primary-color);">3m 45s</div>
+                    <div class="metric-label">Elapsed Time</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="predictionsProcessed" style="color: var(--primary-color);">1,247</div>
+                    <div class="metric-label">Samples Processed</div>
+                </div>
+            </div>
+            
+            <!-- Training Status Messages -->
+            <div style="padding: var(--spacing-md); background: var(--background-color); border-radius: var(--radius-md); border-left: 4px solid var(--primary-color);">
+                <div style="font-weight: 600; margin-bottom: var(--spacing-sm);">Current Activity</div>
+                <div id="trainingStatusMessage" style="color: var(--text-secondary);">
+                    Feature engineering - 35% complete • Estimated: 8m 15s remaining • Accuracy: 83.4%
+                </div>
+                <div style="margin-top: var(--spacing-sm); font-size: 0.9rem; color: var(--text-secondary);">
+                    Last updated: <span id="trainingLastUpdate">Just now</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- 4-Step Workflow -->
+        <div class="card">
+            <h3 style="margin-bottom: var(--spacing-lg);">Training Workflow</h3>
+            <div class="workflow-steps">
+                <div class="step completed">
+                    <div class="step-number">1</div>
+                    <div class="step-title">Upload Data</div>
+                    <div class="step-description">Add your data file</div>
+                </div>
+                <div class="step completed">
+                    <div class="step-number">2</div>
+                    <div class="step-title">Train Model</div>
+                    <div class="step-description">AI learns patterns</div>
+                </div>
+                <div class="step completed">
+                    <div class="step-number">3</div>
+                    <div class="step-title">View Results</div>
+                    <div class="step-description">Check accuracy</div>
+                </div>
+                <div class="step completed">
+                    <div class="step-number">4</div>
+                    <div class="step-title">Deploy</div>
+                    <div class="step-description">Start using model</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Main Actions - Maximum 3 primary buttons -->
+        <div class="grid grid-2">
+            <!-- Start New Training -->
+            <div class="card">
+                <h3 style="margin-bottom: var(--spacing-lg);">Start New Training</h3>
+                
+                <div class="upload-area">
+                    <div class="upload-icon">📊</div>
+                    <h4>Upload Your Data</h4>
+                    <p style="color: var(--text-secondary); margin-top: var(--spacing-sm);">
+                        Click here or drag & drop your CSV file
+                    </p>
+                    <input type="file" id="fileInput" accept=".csv" style="display: none;">
+                </div>
+
+                <div style="text-align: center; margin-top: var(--spacing-lg);">
+                    <button class="btn btn-primary btn-large" id="trainButton" disabled>
+                        Start Training
+                    </button>
+                </div>
+
+                <!-- Advanced Options (Hidden by default) -->
+                <div style="text-align: center; margin-top: var(--spacing-md);">
+                    <a href="#" id="advancedToggle" style="color: var(--text-secondary); font-size: 0.9rem;">
+                        Show Advanced Options
+                    </a>
+                </div>
+                
+                <div class="advanced-options">
+                    <label style="display: block; margin-bottom: var(--spacing-sm);">
+                        Model Type:
+                        <select style="width: 100%; padding: var(--spacing-sm); margin-top: var(--spacing-sm);">
+                            <option>Automatic (Recommended)</option>
+                            <option>Classification</option>
+                            <option>Prediction</option>
+                        </select>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Current Model Results -->
+            <div class="card">
+                <h3 style="margin-bottom: var(--spacing-lg);">Current Model Performance</h3>
+                
+                <div class="grid grid-3">
+                    <div class="metric">
+                        <div class="metric-value" id="modelAccuracy">--</div>
+                        <div class="metric-label">Accuracy</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value" id="predictionCount">--</div>
+                        <div class="metric-label">Predictions Made</div>
+                    </div>
+                    <div class="metric">
+                        <div class="metric-value" id="responseTime">--</div>
+                        <div class="metric-label">Response Time</div>
+                    </div>
+                </div>
+
+                <div style="text-align: center; margin-top: var(--spacing-lg);">
+                    <button class="btn btn-success btn-large" id="useModelButton">
+                        Use This Model
+                    </button>
+                    <br>
+                    <button class="btn btn-secondary" id="viewDetailsButton" style="margin-top: var(--spacing-md);">
+                        View Details
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Performance Monitoring ---> 
+        <div class="card">
+            <h3 style="margin-bottom: var(--spacing-lg);">⚡ System Performance Monitor</h3>
+            
+            <!-- System Metrics Grid -->
+            <div class="grid grid-3" style="margin-bottom: var(--spacing-lg);">
+                <!-- CPU Usage -->
+                <div class="metric">
+                    <div class="metric-value" id="cpuPercent" style="color: var(--primary-color);">0%</div>
+                    <div class="metric-label">CPU Usage</div>
+                    <div class="progress-container" style="margin-top: var(--spacing-sm);">
+                        <div class="progress-bar" style="height: 8px;">
+                            <div class="progress-fill" id="cpuProgressBar" style="width: 0%; background: var(--primary-color);"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Memory Usage -->
+                <div class="metric">
+                    <div class="metric-value" id="memoryPercent" style="color: var(--primary-color);">0%</div>
+                    <div class="metric-label">Memory Usage</div>
+                    <div class="progress-container" style="margin-top: var(--spacing-sm);">
+                        <div class="progress-bar" style="height: 8px;">
+                            <div class="progress-fill" id="memoryProgressBar" style="width: 0%; background: var(--primary-color);"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Disk Usage -->
+                <div class="metric">
+                    <div class="metric-value" id="diskPercent" style="color: var(--primary-color);">0%</div>
+                    <div class="metric-label">Disk Usage</div>
+                    <div class="progress-container" style="margin-top: var(--spacing-sm);">
+                        <div class="progress-bar" style="height: 8px;">
+                            <div class="progress-fill" id="diskProgressBar" style="width: 0%; background: var(--primary-color);"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- System Health Status -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--spacing-lg); padding: var(--spacing-md); border: 2px solid var(--border-color); border-radius: var(--radius-md); background: rgba(16, 185, 129, 0.05);">
+                <div>
+                    <h4 style="margin: 0; display: flex; align-items: center; gap: var(--spacing-sm);">
+                        <span id="systemStatusIcon">✅</span>
+                        <span id="systemStatusText">System Healthy</span>
+                    </h4>
+                    <p style="margin: var(--spacing-sm) 0 0 0; color: var(--text-secondary); font-size: 0.9rem;" id="systemStatusDetail">
+                        All metrics within normal range • Last updated: <span id="lastUpdateTime">Just now</span>
+                    </p>
+                </div>
+                <div style="text-align: right;">
+                    <div class="metric-value" id="activeConnections" style="font-size: 1.5rem; color: var(--success-color);">0</div>
+                    <div class="metric-label">Active Connections</div>
+                </div>
+            </div>
+            
+            <!-- Additional System Info -->
+            <div class="grid grid-2">
+                <div style="padding: var(--spacing-md); background: var(--background-color); border-radius: var(--radius-md);">
+                    <h5 style="margin: 0 0 var(--spacing-sm) 0; color: var(--text-primary);">Response Times</h5>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm);">
+                        <span style="color: var(--text-secondary);">API Average:</span>
+                        <span id="apiResponseTime" style="font-weight: 600;">23ms</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: var(--text-secondary);">WebSocket:</span>
+                        <span id="wsResponseTime" style="font-weight: 600;">12ms</span>
+                    </div>
+                </div>
+                
+                <div style="padding: var(--spacing-md); background: var(--background-color); border-radius: var(--radius-md);">
+                    <h5 style="margin: 0 0 var(--spacing-sm) 0; color: var(--text-primary);">Resource Status</h5>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: var(--spacing-sm);">
+                        <span style="color: var(--text-secondary);">ML Models:</span>
+                        <span id="totalModels" style="font-weight: 600;">2 Active</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: var(--text-secondary);">Queue Jobs:</span>
+                        <span id="queueJobs" style="font-weight: 600;">0 Pending</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Real-Time Activity Feed -->
+        <div class="card">
+            <h3 style="margin-bottom: var(--spacing-lg);">🔍 Live Activity Feed</h3>
+            <div id="activityFeed" style="max-height: 300px; overflow-y: auto;">
+                <!-- Activities will be loaded from backend -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Import JavaScript modules -->
+    <script type="module" src="/static/js/components/navigation.js"></script>
+    <script type="module" src="/static/js/pages/dashboard.js"></script>
+</body>
+</html>

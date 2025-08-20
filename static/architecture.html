@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Architecture - ML Pipeline</title>
+    <link rel="stylesheet" href="/static/css/shared.css">
+    <link rel="stylesheet" href="/static/css/architecture.css">
+</head>
+<body>
+    <!-- Navigation will be rendered by JavaScript component -->
+    <nav class="main-nav" id="main-nav"></nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1 class="page-title">AI Architecture Overview</h1>
+            <p class="page-subtitle">System topology, components, and integration points</p>
+        </div>
+
+        <!-- System Overview -->
+        <div class="card">
+            <h3 style="margin-bottom: var(--spacing-lg);">🏗️ System Architecture</h3>
+            
+            <div class="architecture-diagram">
+                <div class="arch-layer">
+                    <div class="layer-title">Frontend Layer</div>
+                    <div class="arch-components">
+                        <div class="arch-component">
+                            <div class="component-icon">🎨</div>
+                            <div class="component-name">Dashboard</div>
+                            <div class="component-desc">User Interface</div>
+                        </div>
+                        <div class="arch-component">
+                            <div class="component-icon">⚙️</div>
+                            <div class="component-name">Settings</div>
+                            <div class="component-desc">Configuration</div>
+                        </div>
+                        <div class="arch-component">
+                            <div class="component-icon">🔄</div>
+                            <div class="component-name">Pipeline</div>
+                            <div class="component-desc">Workflow Management</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arch-layer">
+                    <div class="layer-title">API Layer</div>
+                    <div class="arch-components">
+                        <div class="arch-component">
+                            <div class="component-icon">🚀</div>
+                            <div class="component-name">FastAPI</div>
+                            <div class="component-desc">RESTful API</div>
+                        </div>
+                        <div class="arch-component">
+                            <div class="component-icon">🔌</div>
+                            <div class="component-name">WebSocket</div>
+                            <div class="component-desc">Real-time Updates</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arch-layer">
+                    <div class="layer-title">ML Layer</div>
+                    <div class="arch-components">
+                        <div class="arch-component">
+                            <div class="component-icon">🧠</div>
+                            <div class="component-name">Scikit-learn</div>
+                            <div class="component-desc">ML Algorithms</div>
+                        </div>
+                        <div class="arch-component">
+                            <div class="component-icon">📊</div>
+                            <div class="component-name">Pandas</div>
+                            <div class="component-desc">Data Processing</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="arch-layer">
+                    <div class="layer-title">Storage Layer</div>
+                    <div class="arch-components">
+                        <div class="arch-component">
+                            <div class="component-icon">📁</div>
+                            <div class="component-name">File System</div>
+                            <div class="component-desc">Data & Models</div>
+                        </div>
+                        <div class="arch-component">
+                            <div class="component-icon">💾</div>
+                            <div class="component-name">Memory Store</div>
+                            <div class="component-desc">Session State</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Component Status -->
+        <div class="card">
+            <h3 style="margin-bottom: var(--spacing-lg);">📊 Component Health</h3>
+            
+            <div class="grid grid-2">
+                <div class="component-status">
+                    <div class="status-header">
+                        <div class="status-dot status-good"></div>
+                        <h4>Frontend Services</h4>
+                    </div>
+                    <div class="status-list">
+                        <div class="status-item">
+                            <span>Dashboard</span>
+                            <span class="status-value">✅ Active</span>
+                        </div>
+                        <div class="status-item">
+                            <span>WebSocket Client</span>
+                            <span class="status-value">✅ Connected</span>
+                        </div>
+                        <div class="status-item">
+                            <span>API Client</span>
+                            <span class="status-value">✅ Healthy</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="component-status">
+                    <div class="status-header">
+                        <div class="status-dot status-good"></div>
+                        <h4>Backend Services</h4>
+                    </div>
+                    <div class="status-list">
+                        <div class="status-item">
+                            <span>FastAPI Server</span>
+                            <span class="status-value">✅ Running</span>
+                        </div>
+                        <div class="status-item">
+                            <span>WebSocket Server</span>
+                            <span class="status-value">✅ Active</span>
+                        </div>
+                        <div class="status-item">
+                            <span>ML Engine</span>
+                            <span class="status-value">✅ Ready</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Integration Points -->
+        <div class="card">
+            <h3 style="margin-bottom: var(--spacing-lg);">🔗 Integration Points</h3>
+            
+            <div class="integration-list">
+                <div class="integration-item">
+                    <div class="integration-icon">📡</div>
+                    <div class="integration-info">
+                        <h4>WebSocket Real-time Communication</h4>
+                        <p>Bidirectional communication for training progress, system metrics, and activity updates</p>
+                        <div class="integration-details">
+                            <span>Endpoint: /ws</span>
+                            <span>Protocol: WebSocket</span>
+                            <span>Status: Connected</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="integration-item">
+                    <div class="integration-icon">🔄</div>
+                    <div class="integration-info">
+                        <h4>REST API Integration</h4>
+                        <p>RESTful endpoints for file uploads, model management, and configuration</p>
+                        <div class="integration-details">
+                            <span>Base URL: /api</span>
+                            <span>Format: JSON</span>
+                            <span>Auth: None (MVP)</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="integration-item">
+                    <div class="integration-icon">💾</div>
+                    <div class="integration-info">
+                        <h4>File System Storage</h4>
+                        <p>Local storage for uploaded datasets and trained model artifacts</p>
+                        <div class="integration-details">
+                            <span>Uploads: /uploads</span>
+                            <span>Models: /models</span>
+                            <span>Format: Binary</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- System Metrics -->
+        <div class="card">
+            <h3 style="margin-bottom: var(--spacing-lg);">📈 System Performance</h3>
+            
+            <div class="grid grid-3">
+                <div class="metric">
+                    <div class="metric-value" id="apiLatency">23ms</div>
+                    <div class="metric-label">API Response Time</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="wsLatency">12ms</div>
+                    <div class="metric-label">WebSocket Latency</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="throughput">150/s</div>
+                    <div class="metric-label">Request Throughput</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Import JavaScript modules -->
+    <script type="module" src="/static/js/components/navigation.js"></script>
+    <script type="module">
+        // Simple architecture page initialization
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('Architecture page loaded');
+        });
+    </script>
+</body>
+</html>
